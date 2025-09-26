@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Directement à JASPER</title>
+  <style>
+    :root{--bg:#f6f8fb;--card:#ffffff;--accent:#0b5cff}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+    body{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg),#eef3ff)}
+    .card{width:min(94vw,540px);background:var(--card);padding:28px;border-radius:18px;box-shadow:0 12px 30px rgba(12,22,60,0.08);text-align:center}
+    h1{margin:0 0 8px;font-size:1.9rem;letter-spacing:-0.02em}
+    p.lead{margin:0 0 18px;color:#444;font-size:1rem}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;border:0;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;font-size:0.95rem}
+    .note{margin-top:12px;font-size:0.85rem;color:#777}
+    .reveal{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#f3f7ff;color:#0b2a66}
+    footer{margin-top:14px;font-size:0.78rem;color:#9aa4c0}
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-live="polite">
+    <h1>Directement à JASPER</h1>
+    <p class="lead">Tu as cliqué ? Prépare-toi… 🎉</p>
+
+    <button class="btn" id="showBtn">Voir la suite</button>
+
+    <div id="reveal" class="reveal" aria-hidden="true">
+      <strong>Surprise :</strong> ceci est une blague inoffensive — dis bonjour à Jasper 😏
+      <div style="margin-top:8px">
+        <button id="ok" class="btn" style="background:#1f7a3a">Ha ha, bien joué</button>
+      </div>
+    </div>
+
+    <p class="note">Important — ceci n’imite aucun service réel. Juste une blague entre potes.</p>
+    <footer>Crée par toi — modifie le texte dans <code>index.html</code> si tu veux un inside-joke.</footer>
+  </main>
+
+  <script>
+    const showBtn = document.getElementById('showBtn');
+    const reveal = document.getElementById('reveal');
+    const ok = document.getElementById('ok');
+
+    showBtn.addEventListener('click', () => {
+      reveal.style.display = 'block';
+      reveal.setAttribute('aria-hidden', 'false');
+      showBtn.style.display = 'none';
+    });
+
+    ok.addEventListener('click', () => {
+      reveal.innerHTML = "<strong>GG !</strong> Maintenant raconte l'histoire 😄";
+    });
+  </script>
+</body>
+</html>
